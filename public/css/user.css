@@ -1,0 +1,249 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300;400;600&display=swap');
+
+:root{
+  --u-bg: #f5f7fb;
+  --u-surface: #ffffff;
+  --u-text: #0f172a;
+  --u-muted: #64748b;
+  --u-border: #e7eaf3;
+  --u-primary: #0057bd;
+  --u-primary-dim: #004ca6;
+  --u-accent: #6e9fff;
+  --u-success: #16a34a;
+  --u-danger: #ef4444;
+  --u-warning: #f59e0b;
+  --u-radius: 18px;
+  --u-shadow: 0 20px 40px rgba(15, 23, 42, .08);
+}
+
+body{
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(1200px 600px at 15% -10%, rgba(110,159,255,.22), transparent 60%),
+              radial-gradient(900px 500px at 90% 0%, rgba(106,55,212,.12), transparent 55%),
+              var(--u-bg);
+  color: var(--u-text);
+}
+
+.app-shell{ min-height: 100vh; }
+.app-sidebar{
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, #0b1220 0%, #0b1220 70%, #0f1a33 100%);
+  color: rgba(255,255,255,.92);
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+
+.app-sidebar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(800px 420px at 20% -20%, rgba(110,159,255,.18), transparent 55%),
+    radial-gradient(700px 420px at 120% 20%, rgba(0,87,189,.14), transparent 55%);
+  opacity: .9;
+}
+
+.app-sidebar > *{ position: relative; z-index: 1; }
+
+.app-sidebar-header{
+  padding: 10px 10px 14px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.app-brand{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 900;
+  letter-spacing: -.02em;
+  color: #fff;
+  text-decoration: none;
+}
+.app-brand .material-symbols-outlined{ font-size: 26px; }
+.app-brand small{
+  display:block;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 700;
+  color: rgba(255,255,255,.70);
+  letter-spacing: 0;
+}
+
+.app-nav a{
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  padding: .7rem .85rem;
+  border-radius: 12px;
+  color: rgba(255,255,255,.82);
+  text-decoration: none;
+  font-weight: 700;
+  position: relative;
+}
+.app-nav a:hover{
+  background: rgba(255,255,255,.06);
+  color: #fff;
+}
+.app-nav a.active{
+  background: linear-gradient(135deg, rgba(0,87,189,.42), rgba(110,159,255,.18));
+  border: 1px solid rgba(110,159,255,.22);
+  color: #fff;
+}
+.app-nav a.active::before{
+  content:"";
+  position:absolute;
+  left: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--u-accent), rgba(110,159,255,.55));
+}
+
+.app-nav .material-symbols-outlined{
+  font-size: 20px;
+  opacity: .95;
+}
+
+.app-nav-section-title{
+  margin-top: .85rem;
+  margin-bottom: .25rem;
+  padding-left: .15rem;
+  font-size: .72rem;
+  font-weight: 900;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.55);
+}
+
+.app-topbar{
+  background: rgba(255,255,255,.74);
+  border-bottom: 1px solid rgba(231,234,243,.85);
+  backdrop-filter: blur(12px);
+}
+
+.u-page-title{
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+.u-topbar-actions{
+  display:flex;
+  align-items:center;
+  gap: .6rem;
+}
+
+.u-user-chip{
+  display:flex;
+  align-items:center;
+  gap: .55rem;
+  padding: .35rem .55rem;
+  border-radius: 999px;
+  border: 1px solid var(--u-border);
+  background: rgba(255,255,255,.8);
+}
+.u-user-avatar{
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: #fff;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--u-primary), var(--u-accent));
+}
+.u-user-name{
+  font-size: .85rem;
+  font-weight: 800;
+  color: var(--u-text);
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.u-user-role{
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--u-muted);
+}
+
+.card{
+  border: 1px solid var(--u-border);
+  border-radius: var(--u-radius);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, .06);
+}
+
+.btn-primary{
+  background: linear-gradient(90deg, var(--u-primary), var(--u-primary-dim));
+  border: none;
+  box-shadow: 0 14px 24px rgba(0,87,189,.14);
+  font-weight: 800;
+}
+.btn-primary:hover{ filter: brightness(1.03); }
+.btn-outline-primary{
+  border-color: rgba(0,87,189,.35);
+  color: var(--u-primary);
+  font-weight: 800;
+}
+
+.badge-soft{
+  padding: .38rem .6rem;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: .78rem;
+}
+.badge-soft.success{ background: rgba(22,163,74,.12); color: #15803d; }
+.badge-soft.danger{ background: rgba(239,68,68,.12); color: #b91c1c; }
+.badge-soft.warning{ background: rgba(245,158,11,.16); color: #92400e; }
+.badge-soft.gray{ background: rgba(100,116,139,.12); color: #334155; }
+
+.form-control, .form-select{
+  border-color: var(--u-border);
+  border-radius: 14px;
+}
+.form-control:focus, .form-select:focus{
+  border-color: rgba(0,87,189,.45);
+  box-shadow: 0 0 0 .25rem rgba(0,87,189,.12);
+}
+
+/* Book cards */
+.book-card{
+  border: 1px solid var(--u-border);
+  border-radius: var(--u-radius);
+  background: var(--u-surface);
+  box-shadow: 0 16px 30px rgba(15, 23, 42, .06);
+  overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.book-card:hover{
+  transform: translateY(-3px);
+  box-shadow: var(--u-shadow);
+}
+.book-cover{
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #eef2ff;
+}
+.book-meta{
+  font-size: .86rem;
+  color: var(--u-muted);
+}
+.book-title{
+  font-family: "Plus Jakarta Sans", Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-weight: 900;
+  letter-spacing: -.02em;
+}
+
+.u-sticky{
+  position: sticky;
+  top: 16px;
+}
